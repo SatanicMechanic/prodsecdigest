@@ -2,7 +2,7 @@
 
 > **This repo is a template and does not run.** Every scheduled workflow is gated off this repository; the bot only starts working once you mirror it and configure your own copy ([§3](#3-stack-description-and-why-you-want-a-private-fork)). `stack.txt` and `feeds.md` ship as starter content for you to replace.
 
-Product-security news without the noise. On GitHub Actions each weekday it reads RSS and web search, has an LLM judge every candidate against a description of your stack, and emails a short digest via Resend only when something clears the bar. It works with any OpenAI-compatible LLM provider. Presets cover GitHub Models, xAI, Mistral, OpenAI, Groq, OpenRouter, Together, DeepSeek, and Ollama, and you choose the model.
+Product-security news without the noise. On GitHub Actions each weekday it reads RSS and web search, has an LLM judge every candidate against a description of your stack, and emails a short digest via Resend only when something clears the bar. It works with any OpenAI-compatible LLM provider. Presets cover GitHub Models, xAI, Mistral, OpenAI, NVIDIA, Groq, OpenRouter, Together, DeepSeek, and Ollama, and you choose the model.
 
 ## What this is for
 
@@ -142,7 +142,7 @@ Copy `.env.example` → `.env` and fill in the values below. This file is for ru
 | Variable            | Source | Required? |
 |---------------------|--------|-----------|
 | `GH_MODELS_TOKEN`   | Fine-grained PAT with `models:read` — the default provider's key | Yes, unless `LLM_PROVIDER` points elsewhere |
-| `LLM_PROVIDER`      | One of `github`, `xai`, `mistral`, `openai`, `groq`, `openrouter`, `together`, `deepseek`, `ollama` (default `github`) | No |
+| `LLM_PROVIDER`      | One of `github`, `xai`, `mistral`, `openai`, `nvidia`, `groq`, `openrouter`, `together`, `deepseek`, `ollama` (default `github`) | No |
 | `LLM_MODEL`         | Model id for that provider, e.g. `openai/gpt-4.1-nano`, `grok-4.5`. **No default by design** — see [Choosing a model](#choosing-a-model) | **Yes** |
 | `LLM_BASE_URL`      | Only for a provider not in the table — any OpenAI-compatible base URL | No |
 | `LLM_API_KEY_ENV`   | Only for a provider not in the table — name of the env var holding its key | No |
@@ -223,7 +223,7 @@ Decide deliberately whether your own advisories qualify. If you are the vendor y
 
 Upgrading to a newer model is editing the `LLM_MODEL` variable — no code change, no commit, and nothing to sync to private mirrors.
 
-Switching provider is two variables and a secret — e.g. `LLM_PROVIDER=mistral`, `LLM_MODEL=mistral-large-latest`, secret `MISTRAL_API_KEY`. Switching *model* on the same provider is just `LLM_MODEL`. `GH_MODELS_TOKEN`, `XAI_API_KEY`, `MISTRAL_API_KEY`, and `OPENAI_API_KEY` are already wired into `digest.yml`; for any other provider add one `env:` line there. A provider missing from `config.PROVIDERS` works too — set `LLM_BASE_URL` and `LLM_API_KEY_ENV` instead of `LLM_PROVIDER`. An unknown `LLM_PROVIDER` fails fast at startup rather than silently calling the default.
+Switching provider is two variables and a secret — e.g. `LLM_PROVIDER=mistral`, `LLM_MODEL=mistral-large-latest`, secret `MISTRAL_API_KEY`. Switching *model* on the same provider is just `LLM_MODEL`. `GH_MODELS_TOKEN`, `XAI_API_KEY`, `MISTRAL_API_KEY`, `OPENAI_API_KEY`, and `NVIDIA_API_KEY` are already wired into `digest.yml`; for any other provider add one `env:` line there. A provider missing from `config.PROVIDERS` works too — set `LLM_BASE_URL` and `LLM_API_KEY_ENV` instead of `LLM_PROVIDER`. An unknown `LLM_PROVIDER` fails fast at startup rather than silently calling the default.
 
 `GH_MODELS_TOKEN` must be a fine-grained PAT with `models:read` — Actions' built-in `GITHUB_TOKEN` does not have that scope. It is the only LLM credential the default setup needs.
 

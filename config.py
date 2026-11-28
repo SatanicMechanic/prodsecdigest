@@ -122,6 +122,8 @@ PROVIDERS = {
     "xai":        ("https://api.x.ai/v1", "XAI_API_KEY", '{"reasoning_effort": "low"}'),
     "mistral":    ("https://api.mistral.ai/v1", "MISTRAL_API_KEY", "{}"),
     "openai":     ("https://api.openai.com/v1", "OPENAI_API_KEY", "{}"),
+    # API catalog (build.nvidia.com). Free use is under NVIDIA's API Trial ToS.
+    "nvidia":     ("https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", "{}"),
     "groq":       ("https://api.groq.com/openai/v1", "GROQ_API_KEY", "{}"),
     "openrouter": ("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY", "{}"),
     "together":   ("https://api.together.xyz/v1", "TOGETHER_API_KEY", "{}"),
