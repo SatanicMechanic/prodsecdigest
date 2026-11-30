@@ -149,7 +149,7 @@ LLM_EXTRA = _env("LLM_EXTRA", _extra)
 # module and never touches the LLM, so raising at import time would break the
 # feed health check over a setting it doesn't use.
 
-LLM_TIMEOUT_SEC = 60                    # per-provider request budget
+LLM_TIMEOUT_SEC = 180                   # per-attempt; NVIDIA-hosted Large 4 triage ran past 60s (2026-11-30)
 TRIAGE_GLOBAL_CAP = 3                   # max total items across both triage calls
 TRIAGE_TOOLING_CAP = 1                  # max items from the tooling triage call
 
