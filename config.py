@@ -126,6 +126,8 @@ PROVIDERS = {
     "nvidia":     ("https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", "{}"),
     # Free tier may be used by Google for training; paid tier is not.
     "gemini":     ("https://generativelanguage.googleapis.com/v1beta/openai", "GEMINI_API_KEY", "{}"),
+    # Meta Model API (Muse models); chat/completions + json_object verified 2026-12-03.
+    "meta":       ("https://api.meta.ai/v1", "META_API_KEY", "{}"),
     "groq":       ("https://api.groq.com/openai/v1", "GROQ_API_KEY", "{}"),
     "openrouter": ("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY", "{}"),
     "together":   ("https://api.together.xyz/v1", "TOGETHER_API_KEY", "{}"),
